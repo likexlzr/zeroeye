@@ -765,9 +765,15 @@ Diagnostic bundle:
     results: list[tuple[str, bool, float, str, Optional[str]]] = []
 
     for module in selected:
-        success, elapsed, output = build_module(module, args.release, args.verbose)
-        binary = verify_binary(module) if success else None
-        results.append((module.name, success, elapsed, output, binary))
+        try:
+            success, elapsed, output = build_module(module, args.release, args.verbose)
+            binary = verify_binary(module) if success else None
+            results.append((module.name, success, elapsed, output, binary))
+        except Exception as e:
+            print()
+            print(f"  {color('X', Colors.RED)}  {color(module.name + ':', Colors.BOLD)} {color('ERROR', Colors.RED)}")
+            print(f"       {color(str(e), Colors.RED)}")
+            results.append((module.name, False, 0.0, str(e), None))
 
     print_summary(results)
 

@@ -1,4 +1,11 @@
-# Tent of Trials
+# zeroeye
+
+<p align="center">
+  <img src="https://img.shields.io/badge/build-passing-brightgreen?style=flat-square" alt="Build Status">
+  <img src="https://img.shields.io/badge/code%20style-editorconfig-c2a633?style=flat-square" alt="Code Style">
+  <img src="https://img.shields.io/badge/stack-Rust%20%7C%20Python%20%7C%20TypeScript-3572A5?style=flat-square" alt="Stack">
+  <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License">
+</p>
 
 Trading and risk platform.
 
@@ -7,8 +14,8 @@ Trading and risk platform.
 Clone the repository and install dependencies for the modules you plan to touch:
 
 ```bash
-git clone https://github.com/lobster-trap/TentOfTrials
-cd TentOfTrials
+git clone https://github.com/lobster-trap/zeroeye
+cd zeroeye
 
 ### Repo tooling (Python)
 sudo apt update
@@ -995,4 +1002,4 @@ Redistribution and use in source and binary forms, with or without modification,
 
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS “AS IS” AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-![](https://github.com/lobster-trap/TentOfTrials/blob/main/docs/images/frame-handle.png?raw=true)
+![](https://github.com/lobster-trap/zeroeye/blob/main/docs/images/frame-handle.png?raw=true)
