@@ -39,7 +39,7 @@ import subprocess
 import sys
 import time
 from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple, TypedDict
 
 # ---------------------------------------------------------------------------
 # CONSTANTS
@@ -67,6 +67,16 @@ MEMORY_THRESHOLD_CRITICAL = 90
 # ---------------------------------------------------------------------------
 # CHECK FUNCTIONS
 # ---------------------------------------------------------------------------
+
+
+
+class HealthResult(TypedDict, total=False):
+    """Health check result for a single service."""
+    status: str
+    service: str
+    latency_ms: int
+    message: str
+
 
 def check_http_service(host: str, port: int, path: str, timeout: int) -> Tuple[str, str, int]:
     import http.client
@@ -200,7 +210,7 @@ def check_load_average() -> Tuple[str, str, float]:
 # HEALTH CHECK RUNNER
 # ---------------------------------------------------------------------------
 
-def run_health_checks(service: Optional[str] = None, json_output: bool = False) -> Dict[str, Any]:
+def run_health_checks(service: Optional[str] = None, json_output: bool = False) -> Dict[str, object]:
     results: Dict[str, Any] = {
         "timestamp": datetime.now().isoformat(),
         "hostname": socket.gethostname(),
@@ -274,7 +284,7 @@ def run_health_checks(service: Optional[str] = None, json_output: bool = False) 
     return results
 
 
-def print_health_report(results: Dict[str, Any]):
+def print_health_report(results: Dict[str, object]) -> None:
     print(f"\n{'='*60}")
     print(f"  HEALTH CHECK REPORT")
     print(f"  Host: {results['hostname']}")
@@ -300,7 +310,7 @@ def print_health_report(results: Dict[str, Any]):
     print()
 
 
-def parse_args():
+def parse_args() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Health check tool")
     parser.add_argument("--service", "-s", help="Check specific service only")
     parser.add_argument("--json", "-j", action="store_true", help="JSON output")
@@ -310,7 +320,7 @@ def parse_args():
     return parser.parse_args()
 
 
-def main():
+def main() -> int:
     args = parse_args()
 
     if args.watch:
